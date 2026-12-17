@@ -1,0 +1,83 @@
+.root {
+  --track-width: 2.875rem;
+  --track-height: 1.625rem;
+  --thumb-size: 1.125rem;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kr-space-2);
+  min-block-size: var(--kr-control-md);
+  color: var(--kr-color-text);
+  font: 550 0.875rem / 1.35 var(--kr-font-ui);
+  cursor: pointer;
+}
+
+.root[data-size='sm'] {
+  --track-width: 2.375rem;
+  --track-height: 1.375rem;
+  --thumb-size: 0.875rem;
+}
+
+.input {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: var(--track-width);
+  block-size: var(--track-height);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.track {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--track-width);
+  block-size: var(--track-height);
+  padding-inline: 0.1875rem;
+  border: 1px solid var(--kr-color-control-border);
+  border-radius: 3rem;
+  background: var(--kr-color-surface-muted);
+}
+
+.thumb {
+  flex: 0 0 var(--thumb-size);
+  block-size: var(--thumb-size);
+  border-radius: 50%;
+  background: var(--kr-color-text-muted);
+  pointer-events: none;
+}
+
+.input:checked + .track {
+  border-color: var(--kr-color-primary);
+  background: var(--kr-color-primary);
+}
+
+.input:checked + .track .thumb {
+  margin-inline-start: auto;
+  background: var(--kr-color-on-primary);
+}
+
+.root[data-variant='outline'] .input:checked + .track {
+  border-color: var(--kr-color-interactive);
+  background: var(--kr-color-surface);
+}
+
+.root[data-variant='outline'] .input:checked + .track .thumb {
+  background: var(--kr-color-interactive);
+}
+
+.input:focus-visible + .track {
+  outline: var(--kr-focus);
+  outline-offset: 3px;
+}
+
+.root:has(.input:disabled) {
+  color: var(--kr-color-text-muted);
+  cursor: default;
+}
+
+.input:disabled + .track {
+  opacity: 0.65;
+}

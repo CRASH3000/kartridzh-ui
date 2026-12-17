@@ -1,0 +1,202 @@
+.spread {
+  box-sizing: border-box;
+  max-inline-size: 77rem;
+  min-block-size: 100vh;
+  margin-inline: auto;
+  padding: 0 clamp(1rem, 3.5vw, 3rem) var(--kr-space-12);
+  color: var(--kr-color-text);
+  font-family: var(--kr-font-ui);
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--kr-space-4);
+  min-block-size: 4.5rem;
+  border-block-end: 1px solid var(--kr-color-control-border);
+}
+
+.wordmark {
+  width: fit-content;
+  color: var(--kr-color-interactive);
+  font: 700 clamp(1.45rem, 2.5vw, 2.1rem) / 1 var(--kr-font-display);
+  letter-spacing: 0.035em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.wordmark:focus-visible,
+.details a:focus-visible {
+  outline: var(--kr-focus);
+  outline-offset: 3px;
+}
+
+.masthead nav {
+  justify-self: center;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.8rem, 5vw, 4.75rem);
+}
+
+.lead {
+  min-inline-size: 0;
+}
+
+.kicker {
+  margin: 0 0 var(--kr-space-3);
+  color: var(--kr-color-interactive);
+  font: 650 0.78rem / 1.2 var(--kr-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lead h1 {
+  margin: 0;
+  color: var(--kr-color-text);
+  font: 850 clamp(2.6rem, 6.4vw, 5.65rem) / 0.95 var(--kr-font-editorial);
+  letter-spacing: -0.07em;
+}
+
+.dek {
+  max-inline-size: 30rem;
+  margin: var(--kr-space-4) 0 var(--kr-space-6);
+  color: var(--kr-color-text-muted);
+  font-size: clamp(0.9375rem, 1.8vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.search {
+  max-inline-size: 32rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kr-space-2);
+  margin-block-start: var(--kr-space-3);
+}
+
+.cover {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.coverImage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.37;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--kr-radius-panel);
+  background:
+    repeating-linear-gradient(130deg, transparent 0 3.25rem, rgb(255 255 255 / 28%) 3.25rem 3.36rem),
+    linear-gradient(128deg, var(--kr-color-salmon) 0 74%, var(--kr-color-leaf) 74%);
+}
+
+.coverImage::before {
+  position: absolute;
+  inset: auto -6% -15% 48%;
+  z-index: -1;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-image: radial-gradient(var(--kr-color-on-highlight) 0.8px, transparent 1.1px);
+  background-size: 5px 5px;
+  opacity: 0.3;
+  content: '';
+}
+
+.coverImage img {
+  position: relative;
+  display: block;
+  inline-size: 93%;
+  block-size: auto;
+  filter: drop-shadow(0 1.15rem 0.8rem rgb(24 22 17 / 25%));
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kr-space-1) var(--kr-space-2);
+  padding-block: var(--kr-space-2);
+  border-block-end: 1px solid var(--kr-color-line);
+  color: var(--kr-color-text-muted);
+  font: 0.75rem / 1.45 var(--kr-font-mono);
+}
+
+.caption strong { color: var(--kr-color-text); }
+
+.section {
+  margin-block-start: var(--kr-space-5);
+  padding-block: var(--kr-space-6) var(--kr-space-4);
+  border-block-start: 1px solid var(--kr-color-control-border);
+  scroll-margin-block-start: var(--kr-space-3);
+}
+
+.section:focus-visible {
+  outline: var(--kr-focus);
+  outline-offset: var(--kr-space-1);
+}
+
+.section h2 {
+  margin: 0 0 var(--kr-space-4);
+  font: 750 clamp(1.55rem, 3.25vw, 2.65rem) / 1.15 var(--kr-font-editorial);
+  letter-spacing: -0.035em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--kr-space-4);
+}
+
+.cards > article:only-child {
+  max-inline-size: 28rem;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: var(--kr-space-5);
+}
+
+.details a {
+  color: var(--kr-color-interactive);
+  text-underline-offset: 3px;
+}
+
+.review {
+  max-inline-size: 37rem;
+}
+
+@media (max-width: 760px) {
+  .masthead {
+    grid-template-columns: 1fr auto;
+    gap: 0 var(--kr-space-3);
+    padding-block-start: var(--kr-space-2);
+  }
+
+  .masthead nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .hero,
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coverImage {
+    aspect-ratio: 1.62;
+  }
+}

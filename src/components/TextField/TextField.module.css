@@ -1,0 +1,98 @@
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--kr-space-2);
+  min-inline-size: 0;
+  color: var(--kr-color-text);
+  font-family: var(--kr-font-ui);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--kr-control-md);
+  padding: var(--kr-space-2) var(--kr-space-3);
+  border: 1px solid var(--kr-color-control-border);
+  border-radius: var(--kr-radius-control);
+  background: var(--kr-color-surface);
+  color: inherit;
+  font: 1rem / 1.4 var(--kr-font-ui);
+}
+
+.field[data-variant='filled'] .input {
+  background: var(--kr-color-surface-muted);
+}
+
+.field[data-size='lg'] .input {
+  min-block-size: var(--kr-control-lg);
+}
+
+.input[type='search'] {
+  padding-inline-start: var(--kr-space-10);
+}
+
+.input::placeholder {
+  color: var(--kr-color-text-muted);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline: var(--kr-focus);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  background: var(--kr-color-surface-muted);
+  color: var(--kr-color-text-muted);
+}
+
+.input[aria-invalid]:not([aria-invalid='false']) {
+  border-color: var(--kr-color-status-error);
+}
+
+.searchIcon {
+  position: absolute;
+  inset-inline-start: var(--kr-space-4);
+  inset-block-start: 50%;
+  box-sizing: border-box;
+  inline-size: 0.78rem;
+  block-size: 0.78rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--kr-color-text-muted);
+  transform: translateY(-57%);
+  pointer-events: none;
+}
+
+.searchIcon::after {
+  position: absolute;
+  inset-inline-end: -0.3rem;
+  inset-block-end: -0.12rem;
+  inline-size: 0.36rem;
+  block-size: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hint { color: var(--kr-color-text-muted); }
+.error { color: var(--kr-color-status-error); }

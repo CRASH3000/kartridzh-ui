@@ -1,0 +1,41 @@
+/* Generated from colors.tokens.json. Run npm run tokens to update. */
+
+:where(:root, [data-kr-theme="paper"]) {
+  --kr-color-canvas: #f4ecdb;
+  --kr-color-surface: #fffaf0;
+  --kr-color-surface-muted: #eadcc2;
+  --kr-color-text: #25281b;
+  --kr-color-text-muted: #565744;
+  --kr-color-line: #d2c5aa;
+  --kr-color-control-border: #827452;
+  --kr-color-primary: #283823;
+  --kr-color-primary-hover: #354a29;
+  --kr-color-on-primary: #fff7df;
+  --kr-color-interactive: #304b27;
+  --kr-color-focus: #436b16;
+  --kr-color-salmon: #d8a37b;
+  --kr-color-leaf: #87c540;
+  --kr-color-on-highlight: #25281b;
+  --kr-color-status-error: #8c3628;
+  --kr-color-status-error-surface: #f7e4dc;
+}
+
+:where([data-kr-theme="ink"]) {
+  --kr-color-canvas: #1a2118;
+  --kr-color-surface: #242d20;
+  --kr-color-surface-muted: #303926;
+  --kr-color-text: #f4ecd9;
+  --kr-color-text-muted: #c5baa3;
+  --kr-color-line: #596047;
+  --kr-color-control-border: #9d9b7b;
+  --kr-color-primary: #87c540;
+  --kr-color-primary-hover: #a1d465;
+  --kr-color-on-primary: #1b2315;
+  --kr-color-interactive: #c3e590;
+  --kr-color-focus: #c3e590;
+  --kr-color-salmon: #d8a37b;
+  --kr-color-leaf: #87c540;
+  --kr-color-on-highlight: #25281b;
+  --kr-color-status-error: #ffaa92;
+  --kr-color-status-error-surface: #492c27;
+}

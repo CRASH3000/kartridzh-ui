@@ -1,0 +1,101 @@
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kr-space-2);
+  min-inline-size: var(--kr-control-sm);
+  max-inline-size: 100%;
+  min-block-size: var(--kr-control-md);
+  padding: var(--kr-space-2) var(--kr-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--kr-radius-control);
+  background: var(--kr-color-primary);
+  color: var(--kr-color-on-primary);
+  font: 650 0.9375rem / 1.25 var(--kr-font-ui);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--kr-duration-fast), border-color var(--kr-duration-fast);
+}
+
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.button[data-size='sm'] {
+  min-block-size: var(--kr-control-sm);
+  padding-inline: var(--kr-space-3);
+  font-size: 0.875rem;
+}
+
+.button[data-size='lg'] {
+  min-block-size: var(--kr-control-lg);
+  padding-inline: var(--kr-space-5);
+  font-size: 1rem;
+}
+
+.button[data-variant='outline'] {
+  border-color: var(--kr-color-control-border);
+  background: var(--kr-color-surface);
+  color: var(--kr-color-text);
+}
+
+.button[data-variant='quiet'] {
+  background: transparent;
+  color: var(--kr-color-interactive);
+}
+
+@media (hover: hover) {
+  .button:enabled:not([aria-disabled='true']):hover {
+    background: var(--kr-color-primary-hover);
+  }
+
+  .button[data-variant='outline']:enabled:not([aria-disabled='true']):hover,
+  .button[data-variant='quiet']:enabled:not([aria-disabled='true']):hover {
+    background: var(--kr-color-surface-muted);
+  }
+}
+
+.button:focus-visible {
+  outline: var(--kr-focus);
+  outline-offset: 3px;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  border-color: var(--kr-color-line);
+  background: var(--kr-color-surface-muted);
+  color: var(--kr-color-text-muted);
+  cursor: default;
+}
+
+.key {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.625rem;
+  block-size: 1.625rem;
+  border: 1px solid var(--kr-color-on-highlight);
+  border-radius: 50%;
+  background: var(--kr-color-leaf);
+  color: var(--kr-color-on-highlight);
+  font: 750 0.9375rem / 1 var(--kr-font-ui);
+}
+
+.spinner {
+  flex: 0 0 0.875rem;
+  block-size: 0.875rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: rotate 650ms linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .spinner { animation: none; }
+}

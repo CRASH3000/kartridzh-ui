@@ -1,0 +1,9 @@
+# Источники и лицензии
+
+- **Сандзо Вада.** Цветовая пара Ochraceous Salmon и Night Green заимствована из сочетания № 32. Семантические цвета текста, фокуса, фона и состояний адаптированы для читаемости интерфейса. [Издание Seigensha](https://en.seigensha.com/books/978-4-86152-247-5/) · [Цифровые образцы № 32](https://colorcombinations.org/palettes/wada-032-ochraceous-salmon-night-green/)
+- **Фото Nintendo 64 и Game Boy Color.** Автор Evan-Amos, общественное достояние. В Storybook используются уменьшенные копии WebP. [Nintendo 64](https://commons.wikimedia.org/wiki/File:N64-Console-Set.png) · [Game Boy Color](https://commons.wikimedia.org/wiki/File:Game-Boy-Color-Purple.png)
+- **Сведения для демонстрации.** Даты выхода, описание Nintendo 64 и специального издания сверены по Nintendo. Оценка Ocarina of Time указана для Nintendo 64 по Metacritic. Текст карточки оригинальный. [История Nintendo](https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-History-625945.html) · [Nintendo 64](https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-64/Nintendo-64-625959.html) · [Metascore Ocarina of Time](https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-1998/)
+- **Шрифты.** Golos Text и Oswald распространяются по SIL Open Font License 1.1, Roboto Slab — по Apache License 2.0. В библиотеке используются латинские и кириллические поднаборы Fontsource. [Golos Text](public/licenses/golos-text.txt) · [Oswald](public/licenses/oswald.txt) · [Roboto Slab](public/licenses/roboto-slab.txt)
+- **Компоненты.** Mantine используется для механики вкладок. [Mantine Tabs](https://mantine.dev/core/tabs/)
+
+Приёмы оформления взяты из предоставленных разворотов о PSP. Дизайн использует журнальную иерархию, фотографию с подписью, тонкие разделители и краткую рецензию с оценкой. Сканов, текстов статей и игровых иллюстраций в проекте нет.

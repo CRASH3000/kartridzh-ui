@@ -1,0 +1,25 @@
+.kr-preview {
+  box-sizing: border-box;
+  min-block-size: 100vh;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--kr-color-canvas);
+}
+
+.docs-story .kr-preview {
+  min-block-size: 0;
+}
+
+.kr-preview-spread {
+  padding: 0;
+}
+
+.kr-story-column {
+  max-inline-size: 32rem;
+}
+
+.kr-story-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--kr-space-3);
+}

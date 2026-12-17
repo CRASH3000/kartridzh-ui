@@ -1,0 +1,56 @@
+.page {
+  max-inline-size: 68rem;
+  margin-inline: auto;
+}
+
+.page h1,
+.page h2 {
+  font-family: var(--kr-font-editorial);
+}
+
+.page a {
+  color: var(--kr-color-interactive);
+  text-underline-offset: 3px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--kr-space-4);
+}
+
+.sheet {
+  display: grid;
+  justify-items: start;
+  gap: var(--kr-space-4);
+  padding: var(--kr-space-5);
+  border: 1px solid var(--kr-color-line);
+  border-radius: var(--kr-radius-panel);
+  background: var(--kr-color-canvas);
+}
+
+.sheet h2 { margin: 0; }
+.sheet > div, .swatches { width: 100%; }
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kr-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatches li {
+  display: grid;
+  gap: var(--kr-space-1);
+  min-inline-size: 0;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.swatch {
+  block-size: 2.75rem;
+  border: 1px solid var(--kr-color-line);
+  border-radius: var(--kr-radius-control);
+}
