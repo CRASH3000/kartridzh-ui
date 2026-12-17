@@ -28,8 +28,13 @@ export const SearchCase: Story = {
     await expect(canvas.getByRole('heading', { name: 'Game Boy Color', level: 2 })).toBeVisible();
     await expect(canvas.queryByRole('alert')).not.toBeInTheDocument();
     const themeSwitch = canvas.getByRole('switch', { name: 'Тёмная тема' });
+    const wrapper = themeSwitch.closest('[data-kr-theme]');
+    const initialTheme = wrapper?.getAttribute('data-kr-theme');
+    const nextTheme = initialTheme === 'ink' ? 'paper' : 'ink';
     await userEvent.click(themeSwitch);
-    await expect(themeSwitch).toBeChecked();
-    await expect(themeSwitch.closest('[data-kr-theme]')).toHaveAttribute('data-kr-theme', 'ink');
+    await expect(themeSwitch).toHaveProperty('checked', nextTheme === 'ink');
+    await expect(wrapper).toHaveAttribute('data-kr-theme', nextTheme);
+    await userEvent.click(themeSwitch);
+    await expect(wrapper).toHaveAttribute('data-kr-theme', initialTheme);
   },
 };
