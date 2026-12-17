@@ -1,59 +1,54 @@
-# Картридж — UI-kit
+# Картридж UI
 
-Первая часть учебного проекта о стационарных и портативных консолях. Библиотека описывает элементы поиска, каталога и журнального досье. В Storybook есть интерактивный пример их совместной работы.
+**Библиотека React-компонентов для игрового архива «Картридж».** Из восьми компонентов собран интерфейс сайта, от поля поиска до таблицы ревизий. В Storybook можно настроить каждый компонент и попробовать их вместе на журнальном развороте.
 
-[Storybook на Vercel](https://kartridzh-ui.vercel.app/?path=/story/kartridzh-overview--spread) · [Зеркало на GitHub Pages](https://crash3000.github.io/kartridzh-ui/) · [NPM-пакет 0.1.1](https://github.com/CRASH3000/kartridzh-ui/releases/tag/v0.1.1) · [Код лендинга](https://github.com/CRASH3000/kartridzh)
+[Открыть Storybook](https://kartridzh-ui.vercel.app/?path=/story/kartridzh-overview--spread) · [Посмотреть сайт](https://kartridzh.vercel.app/) · [Скачать npm-пакет](https://github.com/CRASH3000/kartridzh-ui/releases/tag/v0.1.1)
 
-## Запуск
+[![Журнальный разворот с поиском и списком компонентов в Storybook](docs/screenshots/storybook.jpg)](https://kartridzh-ui.vercel.app/?path=/story/kartridzh-overview--spread)
 
-Требуется Node.js 24. Версия указана в `.nvmrc`.
+## Запуск Storybook
+
+Понадобятся Git и Node.js 24.
 
 ```sh
+git clone https://github.com/CRASH3000/kartridzh-ui.git
+cd kartridzh-ui
 npm ci
 npm run storybook
 ```
 
-Локальный Storybook открывается на `http://localhost:6006`. Начните с «Картридж → Обзор → Интерактивный разворот». Попробуйте запросы `N64`, `GBC` и название с ошибкой. В верхней панели Storybook можно сменить тему любой истории. На странице «Палитра» обе темы видны рядом.
+Открой [localhost:6006](http://localhost:6006/) и выбери «Интерактивный разворот». Попробуй найти `N64` или `GBC`. У отдельного компонента размеры, оформление и состояния доступны в панели **Controls**.
 
 ## Компоненты
 
-| Компонент | Место в лендинге | Варианты и поведение |
-|---|---|---|
-| `Button` | Запуск поиска | Три акцента, три размера, disabled, загрузка, смена символа при наведении |
-| `TextField` | Поисковый запрос | Контурный и заполненный фон, два размера, подпись, подсказка и ошибка |
-| `Switch` | Выбор темы | Два размера, заливка или контур, нативное управление и клавиатура |
-| `Accordion` | История и характеристики | Линии или рамки, отключаемые секции, управляемое и локальное состояние |
-| `Tabs` | Категории каталога | Папки или подчёркивание, переходы стрелками, Mantine под собственным API |
-| `Navigation` | Переходы по разделам | Полоса или спокойные ссылки, текущее положение через `aria-current` |
-| `ComparisonTable` | Сопоставление ревизий | Две плотности, выделяемый столбец, прокрутка на узком экране |
-| `MediaCard` | Плитка приставки и краткая рецензия | Вертикальная и горизонтальная компоновки, рамка или журнальная строка, опциональные ранги и оценки |
+| Компонент | Для чего нужен | Что можно настроить |
+| --- | --- | --- |
+| [Button](https://kartridzh-ui.vercel.app/?path=/docs/controls-button--docs) | Запустить поиск | Размер, акцент, загрузку, отключённое состояние и символ контроллера |
+| [TextField](https://kartridzh-ui.vercel.app/?path=/docs/controls-text-field--docs) | Ввести название консоли | Размер, вид поля, подсказку и сообщение об ошибке |
+| [Switch](https://kartridzh-ui.vercel.app/?path=/docs/controls-switch--docs) | Переключить тему | Размер, контур или заливку |
+| [Accordion](https://kartridzh-ui.vercel.app/?path=/docs/content-accordion--docs) | Раскрыть историю и характеристики | Линии или рамки, открытую секцию и доступность разделов |
+| [Tabs](https://kartridzh-ui.vercel.app/?path=/docs/navigation-tabs--docs) | Выбрать категорию приставок | Вкладки с подчёркиванием или в виде папок |
+| [Navigation](https://kartridzh-ui.vercel.app/?path=/docs/navigation-links--docs) | Перейти по разделам | Оформление ссылок и текущий раздел |
+| [ComparisonTable](https://kartridzh-ui.vercel.app/?path=/docs/content-comparison-table--docs) | Сравнить ревизии | Плотность строк и выделенный столбец |
+| [MediaCard](https://kartridzh-ui.vercel.app/?path=/docs/content-media-card--docs) | Показать приставку или рецензию | Вертикальную или горизонтальную компоновку, рамку, место в рейтинге и оценку |
 
-Компоненты типизированы, работают с нативными атрибутами там, где они применимы, и описаны в Storybook. Поиск по названиям и выбор результата в демонстрации относятся к приложению. UI-kit принимает состояние и события через props.
+## Темы
 
-## Дизайн
+«Бумага» и «Чернила» — светлая и тёмная темы с общими цветами Сандзо Вады. В Storybook тема меняется в верхней панели. В приложении за неё отвечает `ThemeProvider`.
 
-Журнальная сетка сочетает крупную фотографию устройства, рубрику, ёмкое описание и метаданные за тонкой линией. Oswald отвечает за название и ранги, Roboto Slab за заголовки, Golos Text за пояснения и управление.
+[![Темы «Бумага» и «Чернила» рядом на одних и тех же элементах](docs/screenshots/themes.jpg)](https://kartridzh-ui.vercel.app/?path=/story/kartridzh-palette--themes)
 
-В [DTCG-токенах](src/tokens/colors.tokens.json) цветовая пара Сандзо Вады связана с отдельными семантическими ролями. Команда `npm run tokens` пересобирает CSS-переменные после изменения JSON. CSS Modules изолируют стили, а `ThemeProvider` передаёт выбранную тему через React Context и атрибут `data-kr-theme`. [Референсы и лицензии](THIRD_PARTY_NOTICES.md)
+Цвета хранятся в [DTCG-токенах](src/tokens/colors.tokens.json). После правок команда `npm run tokens` обновляет CSS-переменные. Стили компонентов отделены с помощью CSS Modules. [Референсы и лицензии](THIRD_PARTY_NOTICES.md)
 
 ## Подключение npm-пакета
 
-UI-kit ожидает React и React DOM версии 19.2 или новее в пределах ветки 19. Установите опубликованный npm-архив как зависимость лендинга.
+Пакет рассчитан на React и React DOM 19.2 или новее в пределах ветки 19. Установи опубликованную версию из GitHub Releases.
 
 ```sh
 npm install https://github.com/CRASH3000/kartridzh-ui/releases/download/v0.1.1/kartridzh-ui-0.1.1.tgz
 ```
 
-Для разработки архив можно собрать и установить локально.
-
-```sh
-mkdir -p artifacts
-npm pack --pack-destination artifacts
-# В каталоге приложения-потребителя
-npm install /путь/к/kartridzh-ui/artifacts/kartridzh-ui-0.1.1.tgz
-```
-
-Стили подключаются один раз через публичный путь экспорта.
+Подключи стили один раз в приложении.
 
 ```tsx
 import { Button, TextField, ThemeProvider } from 'kartridzh-ui';
@@ -69,7 +64,7 @@ export function SearchExample() {
 }
 ```
 
-Сборка включает `dist/index.js`, декларации типов, стили и экспорт цветовых токенов. Фотографии и демонстрационные данные относятся к Storybook. [Журнал изменений](CHANGELOG.md)
+В пакете есть ESM-сборка, типы TypeScript, стили, шрифты и цветовые токены. Для локальной проверки можно собрать архив командой `npm pack` и установить полученный `.tgz` в отдельное приложение. [Код лендинга](https://github.com/CRASH3000/kartridzh) · [История версий](CHANGELOG.md)
 
 ## Проверки и публикация
 
@@ -81,8 +76,6 @@ npm run build
 npm run build-storybook
 ```
 
-`npm test` выполняет Storybook play-тесты и проверки доступности в Chromium. Если нужен уже установленный браузер, укажите путь к исполняемому файлу в `KR_TEST_CHROMIUM`. Проверки охватывают ввод и ошибку поиска, клавиатуру, темы, ссылки, состояние загрузки и прокручиваемую таблицу.
+Тесты в Chromium проверяют взаимодействие с компонентами и доступность. Для запуска с уже установленным браузером укажи путь к нему в `KR_TEST_CHROMIUM`. Основной Storybook собирается на Vercel по `vercel.json`, а GitHub Actions проверяет проект и обновляет [зеркало на GitHub Pages](https://crash3000.github.io/kartridzh-ui/).
 
-GitHub Actions проверяет main и pull requests и обновляет запасной Storybook на GitHub Pages. Vercel собирает основной Storybook по `vercel.json`. Каждый npm-архив доступен в GitHub Releases по закреплённой версии. Ссылка на архив 0.1.0 на GitHub Pages сохраняется для уже установленных проектов.
-
-Связь с курсом прослеживается по темам разработки компонентов. События и типы взяты из вебинара 3, композиция из 4, Storybook и CSS Modules из 5, тема и Mantine из 7–8, доступность и упаковка из 9–12.
+Библиотека сделана для курса по дизайн-системам. События и типы опираются на вебинар 3, композиция — на 4, Storybook и CSS Modules — на 5, темы и Mantine — на 7–8, доступность и упаковка — на 9–12.
