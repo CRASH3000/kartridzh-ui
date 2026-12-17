@@ -2,7 +2,7 @@
 
 Первая часть учебного проекта о стационарных и портативных консолях. Библиотека описывает элементы поиска, каталога и журнального досье. В Storybook есть интерактивный пример их совместной работы.
 
-[Интерактивный разворот Storybook](https://crash3000.github.io/kartridzh-ui/?path=/story/kartridzh-overview--spread) · [npm-архив 0.1.0](https://crash3000.github.io/kartridzh-ui/packages/kartridzh-ui-0.1.0.tgz)
+[Storybook на Vercel](https://kartridzh-ui.vercel.app/?path=/story/kartridzh-overview--spread) · [Зеркало на GitHub Pages](https://crash3000.github.io/kartridzh-ui/) · [NPM-пакет 0.1.1](https://github.com/CRASH3000/kartridzh-ui/releases/tag/v0.1.1) · [Код лендинга](https://github.com/CRASH3000/kartridzh)
 
 ## Запуск
 
@@ -17,9 +17,9 @@ npm run storybook
 
 ## Компоненты
 
-| Компонент | Место в будущем лендинге | Варианты и поведение |
+| Компонент | Место в лендинге | Варианты и поведение |
 |---|---|---|
-| `Button` | Запуск поиска и переход к каталогу | Три акцента, три размера, disabled, загрузка, смена символа при наведении |
+| `Button` | Запуск поиска | Три акцента, три размера, disabled, загрузка, смена символа при наведении |
 | `TextField` | Поисковый запрос | Контурный и заполненный фон, два размера, подпись, подсказка и ошибка |
 | `Switch` | Выбор темы | Два размера, заливка или контур, нативное управление и клавиатура |
 | `Accordion` | История и характеристики | Линии или рамки, отключаемые секции, управляемое и локальное состояние |
@@ -41,7 +41,7 @@ npm run storybook
 UI-kit ожидает React и React DOM версии 19.2 или новее в пределах ветки 19. Установите опубликованный npm-архив как зависимость лендинга.
 
 ```sh
-npm install https://crash3000.github.io/kartridzh-ui/packages/kartridzh-ui-0.1.0.tgz
+npm install https://github.com/CRASH3000/kartridzh-ui/releases/download/v0.1.1/kartridzh-ui-0.1.1.tgz
 ```
 
 Для разработки архив можно собрать и установить локально.
@@ -50,7 +50,7 @@ npm install https://crash3000.github.io/kartridzh-ui/packages/kartridzh-ui-0.1.0
 mkdir -p artifacts
 npm pack --pack-destination artifacts
 # В каталоге приложения-потребителя
-npm install /путь/к/kartridzh-ui/artifacts/kartridzh-ui-0.1.0.tgz
+npm install /путь/к/kartridzh-ui/artifacts/kartridzh-ui-0.1.1.tgz
 ```
 
 Стили подключаются один раз через публичный путь экспорта.
@@ -83,6 +83,6 @@ npm run build-storybook
 
 `npm test` выполняет Storybook play-тесты и проверки доступности в Chromium. Если нужен уже установленный браузер, укажите путь к исполняемому файлу в `KR_TEST_CHROMIUM`. Проверки охватывают ввод и ошибку поиска, клавиатуру, темы, ссылки, состояние загрузки и прокручиваемую таблицу.
 
-GitHub Actions проверяет main и pull requests. При публикации через GitHub Pages workflow размещает Storybook и установочный npm-архив в `packages/` рядом со статической сборкой. Для хостинга можно использовать и отдельно собранный каталог `storybook-static`.
+GitHub Actions проверяет main и pull requests и обновляет запасной Storybook на GitHub Pages. Vercel собирает основной Storybook по `vercel.json`. Каждый npm-архив доступен в GitHub Releases по закреплённой версии. Ссылка на архив 0.1.0 на GitHub Pages сохраняется для уже установленных проектов.
 
 Связь с курсом прослеживается по темам разработки компонентов. События и типы взяты из вебинара 3, композиция из 4, Storybook и CSS Modules из 5, тема и Mantine из 7–8, доступность и упаковка из 9–12.

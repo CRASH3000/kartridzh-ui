@@ -1,5 +1,9 @@
 # Журнал изменений
 
+## 0.1.1
+
+- Исправлены относительные пути к шрифтам в CSS после установки npm-пакета.
+
 ## 0.1.0
 
 - Добавлены Button, TextField, Switch, Accordion, Tabs, Navigation, ComparisonTable и MediaCard.

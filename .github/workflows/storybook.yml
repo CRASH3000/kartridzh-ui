@@ -26,10 +26,13 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build-storybook
-      - name: Save installable package alongside Storybook
+      - name: Keep the original versioned package URL working
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p storybook-static/packages
-          npm pack --ignore-scripts --pack-destination storybook-static/packages
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/CRASH3000/kartridzh-ui/releases/download/v0.1.0/kartridzh-ui-0.1.0.tgz \
+            --output storybook-static/packages/kartridzh-ui-0.1.0.tgz
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
